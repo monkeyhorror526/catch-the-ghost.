@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catch the Ghost</title>
+<style>
+  body {
+    margin: 0;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+  }
+  #game {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+  .ghost {
+    position: absolute;
+    font-size: 15vmin;
+    cursor: pointer;
+    user-select: none;
+  }
+  #score {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 5vmin;
+  }
+  #timer {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 5vmin;
+  }
+</style>
+</head>
+<body>
+  <div id="game">
+    <div id="score">Score: 0</div>
+    <div id="timer">Time: 30</div>
+  </div>
+
+<script>
+  const game = document.getElementById('game');
+  let score = 0;
+  let timeLeft = 30;
+
+  function spawnGhost() {
+    const ghost = document.createElement('div');
+    ghost.classList.add('ghost');
+    ghost.style.top = Math.random() * (window.innerHeight - window.innerHeight * 0.15) + 'px';
+    ghost.style.left = Math.random() * (window.innerWidth - window.innerWidth * 0.15) + 'px';
+    ghost.textContent = '👻';
+
+    const catchGhost = () => {
+      score++;
+      document.getElementById('score').innerText = "Score: " + score;
+      ghost.remove();
+    };
+
+    ghost.addEventListener('click', catchGhost);
+    ghost.addEventListener('touchstart', catchGhost);
+
+    game.appendChild(ghost);
+
+    setTimeout(() => ghost.remove(), 1000);
+  }
+
+  const gameInterval = setInterval(spawnGhost, 800);
+  const timerInterval = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timer').innerText = "Time: " + timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(gameInterval);
+      clearInterval(timerInterval);
+      alert("Game Over! Final Score: " + score);
+    }
+  }, 1000);
+</script>
+</body>
+</html>
